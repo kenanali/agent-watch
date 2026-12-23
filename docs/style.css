@@ -18,15 +18,11 @@ h4 { font-size: 20px; font-weight: 750; margin-bottom: 8px; }
 /* The stroke sits behind a black fill, so the joins inside each letter stay hidden. */
 .line { color: #000; -webkit-text-stroke: clamp(2px, .24vw, 5px) #fff; paint-order: stroke fill; }
 
-.bar { display: grid; grid-template-columns: 1.4fr auto 1fr; align-items: stretch; border-bottom: var(--hair); font-size: 16px; }
+.bar { display: grid; grid-template-columns: 1fr auto; align-items: stretch; border-bottom: var(--hair); font-size: 16px; }
 .bar > * { display: flex; align-items: center; min-height: 56px; }
 .name { padding-left: var(--m); text-transform: uppercase; text-decoration: none; }
 .bar nav a { padding: 0 clamp(14px, 1.7vw, 32px); border-left: var(--hair); height: 100%; display: flex; align-items: center; text-decoration: none; }
 .bar nav a:hover, .bar nav a:active { background: #fff; color: #000; }
-.maker { gap: 12px; text-decoration: none; color: #b4b4b4; }
-.maker:hover { color: #fff; }
-.bar .maker { justify-content: flex-end; padding-right: var(--m); border-left: var(--hair); }
-.maker svg { flex: none; }
 
 .hero { padding: clamp(24px, 2.6vw, 52px) var(--m) clamp(48px, 5vw, 96px); }
 h1 { font-size: clamp(30px, min(10.5vw, calc((100vw - 2 * var(--m)) / 8.95)), 220px); } h1 span { display: block; }
@@ -93,10 +89,13 @@ th, td { text-align: left; vertical-align: top; padding: 16px 28px 16px 0; borde
 .install li p + p { margin-top: .8em; }
 .code { display: flex; flex-direction: column; min-width: 0; align-items: stretch; } .code .small { align-self: flex-end; margin-top: -1px; }
 
-footer { padding: var(--gap) var(--m) 28px; }
+footer { padding: var(--gap) var(--m) 104px; }
+/* The maker's lockup, in a small box that stays in the corner. */
+.lockup { position: fixed; right: 0; bottom: 0; z-index: 5; background: #000; border: 1px solid #fff; border-width: 1px 0 0 1px; padding: 15px 18px 12px; }
+.lockup img { width: 150px; } .lockup:hover { background: #242424; } .lockup:focus-visible { outline-offset: -5px; outline-color: #fff; }
 .end { font-size: clamp(30px, 9.1vw, 190px); } .end span { display: block; }
 .foot { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px 48px; align-items: end; margin-top: clamp(28px, 3vw, 56px); padding-top: 24px; border-top: var(--hair); font-size: 16px; }
-.foot p { max-width: 46em; } .foot .maker { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; }
+.foot p { max-width: 46em; } 
 
 /* Things rise a little as they come into view. Without the script, everything is simply there. */
 .js .rise { opacity: 0; transform: translateY(26px); }
@@ -109,12 +108,13 @@ footer { padding: var(--gap) var(--m) 28px; }
 }
 @media (max-width: 760px) {
   body { font-size: 17px; }
-  .bar nav { grid-template-columns: repeat(4, auto); font-size: 15px; } .bar .maker { border-left: 0; }
-  .name { font-size: 15px; } .lead, .three, .foot, .install li { grid-template-columns: minmax(0, 1fr); } .acts, .foot .maker { justify-content: flex-start; }
+  .bar nav { grid-template-columns: repeat(4, auto); font-size: 15px; }
+  .name { font-size: 15px; } .lead, .three, .foot, .install li { grid-template-columns: minmax(0, 1fr); } .acts { justify-content: flex-start; }
   .double > video { aspect-ratio: 9/16; }
   .screens { grid-template-columns: minmax(0, 1fr); } .screens figure { grid-column: 1; grid-row: auto; }
   .marks button { grid-template-columns: 44px 1fr; } .marks span { grid-column: 2; } .marks i { grid-row: 1 / 3; }
   table, tbody, tr, td { display: block; width: auto; } thead { display: none; } tr { border-bottom: 1px solid #000; padding: 16px 0; } td { border: 0; padding: 0 0 6px; }
 }
-@media (max-width: 420px) { .bar .maker span { font-size: 14px; } .bar nav a { padding: 0 6px; font-size: 14px; } }
+@media (max-width: 760px) { .lockup { padding: 12px 14px 9px; } .lockup img { width: 118px; } }
+@media (max-width: 420px) { .bar nav a { padding: 0 6px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #tape { animation: none; } .js .rise { opacity: 1; transform: none; } * { transition: none !important; } }

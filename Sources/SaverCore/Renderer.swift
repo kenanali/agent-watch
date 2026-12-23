@@ -229,12 +229,12 @@ public final class Renderer {
             if mo != before2 { if x + 30 < page.sign.minX { word(month.string(from: start).uppercased(), x + 2, bars.maxY + 13, S(cap: 6.2)) }; before2 = mo }
         }
 
-        // The maker's mark: two Ls from four rectangles, the last one the only colour on the page.
-        let s = page.sign, k: CGFloat = 16 / 32, mx = s.maxX - 46 * k, my = bars.maxY - 9 - 32 * k
-        for (r, c) in [(CGRect(x: 0, y: 0, width: 11, height: 32), Renderer.white), (CGRect(x: 0, y: 21, width: 21, height: 11), Renderer.white),
-                       (CGRect(x: 25, y: 0, width: 11, height: 32), Renderer.white), (CGRect(x: 25, y: 21, width: 21, height: 11), Renderer.accent)] {
-            fill(CGRect(x: mx + r.minX * k, y: my + r.minY * k, width: r.width * k, height: r.height * k), c)
-        }
+        // The maker's lockup in a box, standing on the same line as the bars. The last L's foot is the only colour on the page.
+        let s = page.sign, k = 14 / Lockup.height, box = CGRect(x: s.minX, y: bars.maxY - 42, width: s.width, height: 42)
+        let mx = box.midX - Lockup.width * k / 2, my = box.midY - (Lockup.height + Lockup.below * 0.4) * k / 2
+        frame(box)
+        for m in Lockup.mark { fill(CGRect(x: mx + m.rect.minX * k, y: my + m.rect.minY * k, width: m.rect.width * k, height: m.rect.height * k), m.accent ? Renderer.accent : Renderer.white) }
+        word(Lockup.word, mx + Lockup.nameAt * k, my + Lockup.height * k, S(cap: Lockup.height * k))
         word("LITTLELEGION.AI", s.maxX, bars.maxY + 13, S(cap: 6.2, weight: .medium, stretch: 1), align: 2, fit: s.width, Renderer.quiet)
     }
 

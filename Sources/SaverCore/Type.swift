@@ -27,6 +27,7 @@ final class TypeSetter {
     }
     /// The outline of a string with capitals `cap` high, starting at 0, with y up.
     private func path(_ s: String, _ st: Style) -> CGPath {
+        if s == Lockup.word { return Lockup.name(cap: st.cap) }
         let f = font(st.weight), k = st.cap / f.capHeight, out = CGMutablePath()
         let line = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: f, .kern: st.weight == .black ? -2.0 : 1.0]))
         for run in CTLineGetGlyphRuns(line) as! [CTRun] {

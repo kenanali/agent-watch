@@ -31,7 +31,7 @@ struct Page {
             ticker = CGRect(x: 0, y: 192, width: W, height: 32)
         }
         let barsHeight: CGFloat = 78, y0 = ticker.maxY + 12
-        sign = CGRect(x: size.width - 24 - 104, y: size.height - barsHeight, width: 104, height: barsHeight - 4)
+        sign = CGRect(x: size.width - 24 - 164, y: size.height - barsHeight, width: 164, height: barsHeight - 4)
         bars = CGRect(x: 24, y: size.height - barsHeight, width: sign.minX - 18 - 24, height: barsHeight - 20)
         map = CGRect(x: 24, y: y0, width: size.width - 48, height: max(60, bars.minY - 18 - y0))
     }
