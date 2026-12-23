@@ -125,4 +125,4 @@ Made by [Little Legion](https://littlelegion.ai). The page is set in [Archivo](h
 
 Not made by or affiliated with GitHub. GitHub is a trademark of GitHub, Inc.
 
-No licence has been chosen yet, so for now all rights in the code are reserved.
+Free to use, change and share under the [MIT licence](LICENSE). The Little Legion name and logo are not part of that licence.
