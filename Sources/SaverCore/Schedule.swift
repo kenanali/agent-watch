@@ -1,6 +1,6 @@
 import Foundation
 
-/// How often GitHub Link asks GitHub whether anything changed. Change `every` to check more or less often.
+/// How often Agent Watch Link asks GitHub whether anything changed. Change `every` to check more or less often.
 public enum Schedule {
     public static let every: Double = 6 * 3600
     /// After a check fails, such as when the Mac is offline, it tries again sooner.

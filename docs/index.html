@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Screensaver: watch your agents ship</title>
+<title>Agent Watch: watch your agents ship</title>
 <meta name="description" content="A Mac screensaver that draws every commit your coding agents push to GitHub. It can only read, and everything stays on your Mac.">
-<meta property="og:title" content="GitHub Screensaver">
+<meta property="og:title" content="Agent Watch">
 <meta property="og:description" content="A Mac screensaver that draws every commit your coding agents push to GitHub.">
-<meta property="og:image" content="https://kenanali.github.io/github-screensaver/media/share.png">
-<meta property="og:url" content="https://kenanali.github.io/github-screensaver/">
+<meta property="og:image" content="https://kenanali.github.io/agent-watch/media/share.png">
+<meta property="og:url" content="https://kenanali.github.io/agent-watch/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
@@ -19,12 +19,12 @@
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="bar">
-  <a class="name" href="#top">GitHub Screensaver</a>
+  <a class="name" href="#top">Agent Watch</a>
   <nav aria-label="Page">
     <a href="#see">What you see</a>
     <a href="#read-only">Read-only</a>
     <a href="#install">Install</a>
-    <a href="https://github.com/kenanali/github-screensaver">Source</a>
+    <a href="https://github.com/kenanali/agent-watch">Source</a>
   </nav>
 </header>
 
@@ -97,8 +97,8 @@ case "POST":
 default: return false
 }</code></pre>
     <div>
-      <p>That is the heart of <a href="https://github.com/kenanali/github-screensaver/blob/main/Sources/SaverCore/ReadOnly.swift">ReadOnly.swift</a>, which is eighteen lines long. GitHub’s query service takes its questions by POST, so the check opens each one and turns away anything that could change your account. It also blocks redirects to any other site.</p>
-      <p>The screensaver itself never goes online. It draws from a file on your Mac that a small background program, GitHub Link, keeps up to date.</p>
+      <p>That is the heart of <a href="https://github.com/kenanali/agent-watch/blob/main/Sources/SaverCore/ReadOnly.swift">ReadOnly.swift</a>, which is twenty-five lines long. GitHub’s query service takes its questions by POST, so the check opens each one and turns away anything that could change your account. It also blocks redirects to any other site.</p>
+      <p>The screensaver itself never goes online. It draws from a file on your Mac that a small background program, Agent Watch Link, keeps up to date.</p>
     </div>
   </div>
 
@@ -127,11 +127,11 @@ default: return false
   </div>
 
   <h3>Check it yourself</h3>
-  <p>You build the program on your own Mac from code you can read, about 1,500 lines of it. Run these inside the folder.</p>
+  <p>You build the program on your own Mac from code you can read, about 1,900 lines of it. Run these inside the folder.</p>
   <div class="checks">
-    <div><p>List every web address in the code. All of them are <code>api.github.com</code>.</p><pre tabindex="0"><code>grep -rn "://" Sources</code></pre></div>
-    <div><p>Read everything it has saved about you.</p><pre tabindex="0"><code>open ~/Library/Application\ Support/GitHub\ Screensaver</code></pre></div>
-    <div><p>Run the tests. Two of them fail if the program ever gains another address or a way to write. This one needs Apple’s free Xcode app.</p><pre tabindex="0"><code>swift test</code></pre></div>
+    <div><p>List every web address in the code. All of them are on github.com, or open System Settings.</p><pre tabindex="0"><code>grep -rn "://" Sources</code></pre></div>
+    <div><p>Read everything it has saved about you.</p><pre tabindex="0"><code>open ~/Library/Application\ Support/Agent\ Watch</code></pre></div>
+    <div><p>Run the tests. Some of them fail if the program ever gains another address or a way to write. This one needs Apple’s free Xcode app.</p><pre tabindex="0"><code>swift test</code></pre></div>
   </div>
 </section>
 
@@ -140,13 +140,13 @@ default: return false
   <p>You need macOS 14 or later and Apple’s free command-line tools. If you don’t have the tools, <code>xcode-select --install</code> gets them.</p>
   <ol>
     <li><div><h3>Get it and look first</h3><p>This opens a window with made-up projects. It needs no sign-in and installs nothing.</p></div>
-      <div class="code"><pre tabindex="0"><code>git clone https://github.com/kenanali/github-screensaver.git
-cd github-screensaver
+      <div class="code"><pre tabindex="0"><code>git clone https://github.com/kenanali/agent-watch.git
+cd agent-watch
 swift run -c release Preview demo</code></pre><button type="button" class="small copy">Copy</button></div></li>
     <li><div><h3>Sign in</h3><p><a href="https://github.com/settings/personal-access-tokens/new">Make a fine-grained key on GitHub</a>. Under Repository access choose All repositories. Under Permissions add Contents and leave it on Read-only. Then run this and paste the key.</p><p>If you use <code>gh</code> and are signed in, skip this step.</p></div>
       <div class="code"><pre tabindex="0"><code>scripts/build.sh
-build/GitHubLink key</code></pre><button type="button" class="small copy">Copy</button></div></li>
-    <li><div><h3>Turn it on</h3><p>Then open System Settings, go to Screen Saver, and choose GitHub Screensaver. The background program starts when you log in.</p></div>
+build/AgentWatchLink key</code></pre><button type="button" class="small copy">Copy</button></div></li>
+    <li><div><h3>Turn it on</h3><p>Then open System Settings, go to Screen Saver, and choose Agent Watch. The background program starts when you log in.</p></div>
       <div class="code"><pre tabindex="0"><code>scripts/install.sh</code></pre><button type="button" class="small copy">Copy</button></div></li>
   </ol>
   <div class="three words">
@@ -158,9 +158,9 @@ build/GitHubLink key</code></pre><button type="button" class="small copy">Copy</
 </main>
 
 <footer>
-  <p class="end" aria-hidden="true"><span>GitHub</span> <span class="line">Screensaver</span></p>
+  <p class="end" aria-hidden="true"><span>Agent</span> <span class="line">Watch</span></p>
   <div class="foot">
-    <p>Not made by or affiliated with GitHub. GitHub is a trademark of GitHub, Inc. This page has no trackers and loads nothing from other sites. Set in <a href="font/OFL.txt">Archivo</a>.</p>
+    <p>Agent Watch is not made by or affiliated with GitHub. GitHub is a trademark of GitHub, Inc. This page has no trackers and loads nothing from other sites. Set in <a href="font/OFL.txt">Archivo</a>.</p>
     <p>Made by <a href="https://littlelegion.ai">Little Legion, littlelegion.ai</a></p>
   </div>
 </footer>

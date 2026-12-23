@@ -50,7 +50,7 @@ public struct Feed: Codable, Equatable {
     public static let empty = Feed(projects: [], commits: [])
 }
 
-/// Written by GitHub Link after every check, so the screen can say whether the connection is up.
+/// Written by Agent Watch Link after every check, so the screen can say whether the connection is up.
 public struct LinkStatus: Codable, Equatable {
     public var lastCheck: Double
     public var ok: Bool
@@ -98,10 +98,10 @@ public enum Store {
         return URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
     }
     public static var folder: URL {
-        if let o = ProcessInfo.processInfo.environment["GITHUB_SCREENSAVER_DATA"] {
+        if let o = ProcessInfo.processInfo.environment["AGENT_WATCH_DATA"] {
             return URL(fileURLWithPath: o, isDirectory: true)
         }
-        return home.appendingPathComponent("Library/Application Support/GitHub Screensaver", isDirectory: true)
+        return home.appendingPathComponent("Library/Application Support/Agent Watch", isDirectory: true)
     }
     public static var feedURL: URL { folder.appendingPathComponent("feed.json") }
     public static var statusURL: URL { folder.appendingPathComponent("status.json") }
@@ -123,7 +123,7 @@ public enum Store {
         try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
     }
 
-    /// The feed with the user's config applied. Nil when GitHub Link has never written one.
+    /// The feed with the user's config applied. Nil when Agent Watch Link has never written one.
     public static func loadFeed() -> Feed? {
         guard let f = read(Feed.self, from: feedURL) else { return nil }
         return (read(SaverConfig.self, from: configURL) ?? SaverConfig()).apply(to: f)

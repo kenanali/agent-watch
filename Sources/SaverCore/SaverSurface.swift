@@ -46,7 +46,7 @@ public final class SaverSurface: NSView {
                 r.status = currentStatus()
                 metal.device = r.device
                 renderer = r
-            } catch { problem = "\(error)"; NSLog("GitHub Screensaver: %@", problem!) }
+            } catch { problem = "\(error)"; NSLog("Agent Watch: %@", problem!) }
         }
     }
 
@@ -57,7 +57,7 @@ public final class SaverSurface: NSView {
     public func tick() {
         guard running, let r = renderer, bounds.width > 1, bounds.height > 1 else { return }
         let now = CACurrentMediaTime()
-        // Pick up new commits and settings within two seconds of GitHub Link saving them.
+        // Pick up new commits and settings within two seconds of Agent Watch Link saving them.
         if now > nextLook {
             nextLook = now + 2
             let s = currentStamp()

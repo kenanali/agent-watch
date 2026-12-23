@@ -1,6 +1,7 @@
 import Metal
 import XCTest
 @testable import SaverCore
+@testable import LinkCore
 
 final class SaverCoreTests: XCTestCase {
     let day = 86400.0, t0 = 1_760_000_000.0
@@ -53,17 +54,38 @@ final class SaverCoreTests: XCTestCase {
         for u in ["http://api.github.com/user", "https://example.com/user", "https://api.github.com.example.com/user", "https://api.github.com:444/user", "https://a@api.github.com/user"] { XCTAssertFalse(ask(u), u) }
     }
 
-    /// Reads the source itself: GitHub's API is the only web address in the program, and one line does all the sending.
+    func testSignInCanOnlyAskForASignIn() {
+        func ask(_ url: String, _ body: [String: String], _ method: String = "POST", header: Bool = false) -> Bool {
+            var r = URLRequest(url: URL(string: url)!); r.httpMethod = method; r.httpBody = try! JSONSerialization.data(withJSONObject: body)
+            if header { r.setValue("Bearer x", forHTTPHeaderField: "Authorization") }
+            return ReadOnly.allowsSignIn(r)
+        }
+        let a = "https://github.com/login/device/code", b = "https://github.com/login/oauth/access_token"
+        XCTAssertTrue(ask(a, ["client_id": "x"])); XCTAssertTrue(ask(b, ["client_id": "x", "refresh_token": "y", "grant_type": "refresh_token"]))
+        XCTAssertFalse(ask(a, ["client_id": "x", "commits": "z"])); XCTAssertFalse(ask(a, ["client_id": "x"], header: true)); XCTAssertFalse(ask(a, ["client_id": "x"], "PUT"))
+        for u in ["https://github.com/login", "https://github.com/login/device/code?a=b", "http://github.com/login/device/code", "https://example.com/login/device/code"] { XCTAssertFalse(ask(u, ["client_id": "x"]), u) }
+        XCTAssertFalse(ReadOnly.allows(URLRequest(url: URL(string: a)!)))
+    }
+
+    func testPassesRunOutEarlyEnoughToRenew() {
+        let p = SignIn.pass(["access_token": "a", "refresh_token": "r", "expires_in": 28800.0], now: 1000)!
+        XCTAssertFalse(p.stale(2000)); XCTAssertTrue(p.stale(29_600)); XCTAssertEqual(p.refresh, "r")
+        XCTAssertNil(SignIn.pass(["error": "authorization_pending"])); XCTAssertFalse(SignIn.pass(["access_token": "a"])!.stale(1e12))
+    }
+
+    /// Reads the source itself: GitHub is the only place on the web the program names, and two lines do all the sending: one asks, one signs in.
     func testSourceNamesNoOtherAddress() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources")
-        var sends = 0
+        var sends: [String] = []
         for case let f as URL in FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)! where f.pathExtension == "swift" {
-            let s = try String(contentsOf: f, encoding: .utf8)
-            for part in s.components(separatedBy: "://").dropFirst() { XCTAssertTrue(part.hasPrefix("api.github.com/"), "\(f.lastPathComponent): \(part.prefix(40))") }
-            sends += s.components(separatedBy: "session.data(").count - 1
-            for other in ["NWConnection", "uploadTask", "downloadTask", "dataTask", "CFStream", "URLSession.shared"] { XCTAssertFalse(s.contains(other), "\(f.lastPathComponent) uses \(other)") }
+            let s = try String(contentsOf: f, encoding: .utf8), name = f.lastPathComponent
+            for part in s.components(separatedBy: "://").dropFirst() {
+                XCTAssertTrue(part.hasPrefix("api.github.com/") || part.hasPrefix("github.com/") && ["SignIn.swift", "ReadOnly.swift"].contains(name), "\(name): \(part.prefix(40))")
+            }
+            sends += Array(repeating: name, count: s.components(separatedBy: "session.data(").count - 1)
+            for other in ["NWConnection", "uploadTask", "downloadTask", "dataTask", "CFStream", "URLSession.shared", "WKWebView"] { XCTAssertFalse(s.contains(other), "\(name) uses \(other)") }
         }
-        XCTAssertEqual(sends, 1)
+        XCTAssertEqual(sends.sorted(), ["GitHub.swift", "SignIn.swift"])
     }
 
     func testChecksEverySixHoursAndNotOnEveryRestart() {

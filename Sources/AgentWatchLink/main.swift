@@ -1,11 +1,12 @@
 import Foundation
 import SaverCore
+import LinkCore
 
-// GitHub Link: the standing connection.
-//   GitHubLink run     stay connected (what the login item runs)
-//   GitHubLink once    one check, then stop
-//   GitHubLink status  say how the connection is doing
-//   GitHubLink key     save a read-only GitHub key in the Keychain; `key remove` deletes it
+// Agent Watch Link: the standing connection.
+//   AgentWatchLink run     stay connected (what the login item runs)
+//   AgentWatchLink once    one check, then stop
+//   AgentWatchLink status  say how the connection is doing
+//   AgentWatchLink key     save a read-only GitHub key in the Keychain; `key remove` deletes it
 
 setvbuf(stdout, nil, _IOLBF, 0)
 
@@ -75,7 +76,7 @@ let command = CommandLine.arguments.dropFirst().first ?? "run"
 
 switch command {
 case "status":
-    guard let s = Store.read(LinkStatus.self, from: Store.statusURL) else { print("GitHub Link has not run yet."); exit(1) }
+    guard let s = Store.read(LinkStatus.self, from: Store.statusURL) else { print("Agent Watch Link has not run yet."); exit(1) }
     let age = Int(Date().timeIntervalSince1970 - s.lastCheck)
     let f = Store.read(Feed.self, from: Store.feedURL) ?? .empty
     print("\(s.ok ? "Connected" : "Not connected"). GitHub last answered \(age < 5400 ? "\(age / 60) min" : "\(age / 3600) h") ago. It checks every \(Int(Schedule.every / 3600)) hours. \(s.note)")
@@ -83,11 +84,11 @@ case "status":
     exit(s.ok && Double(age) < Schedule.quiet ? 0 : 1)
 
 case "once", "run":
-    guard single() else { print("GitHub Link is already running."); exit(command == "once" ? 1 : 0) }
+    guard single() else { print("Agent Watch Link is already running."); exit(command == "once" ? 1 : 0) }
     let gh = GitHub()
     var state = Store.read(LinkState.self, from: Store.stateURL) ?? LinkState()
     var lastError = ""
-    log("GitHub Link started")
+    log("Agent Watch Link started")
     var next = command == "once" ? 0 : Schedule.first(after: Store.read(LinkStatus.self, from: Store.statusURL), now: Date().timeIntervalSince1970)
     while true {
         // Looks at the clock once a minute, without going online, so a check that fell due while the Mac slept runs soon after it wakes.
@@ -104,7 +105,7 @@ case "once", "run":
             if case LinkError.unauthorized = error { gh.forgetToken() }
             if case LinkError.noToken = error { gh.forgetToken() }
             if case LinkError.rateLimited(let s) = error { wait = max(Schedule.retry, s) }
-            let text = (error as? LinkError)?.description ?? error.localizedDescription
+            let text = (error as? LinkError)?.description ?? (error as? SignIn.Trouble)?.description ?? error.localizedDescription
             if text != lastError { log(text); lastError = text }   // one line per outage, not one a try
             try? publish(state)
             save(ok: false, text)
@@ -123,5 +124,5 @@ case "key":
     print("Saved in your Keychain.")
 
 default:
-    print("Use: GitHubLink run | once | status | key"); exit(2)
+    print("Use: AgentWatchLink run | once | status | key"); exit(2)
 }

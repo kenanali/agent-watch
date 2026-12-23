@@ -142,7 +142,7 @@ public final class Renderer {
         let wall = show.wall, W = page.size.width, note = S(cap: 7.5, weight: .medium, stretch: 1), now = Date()
         guard !wall.blocks.isEmpty else {
             word("NO GITHUB DATA YET", W / 2, page.size.height / 2, S(cap: 26), align: 1, fit: W - 80)
-            word("RUN SCRIPTS/INSTALL.SH IN THE GITHUB SCREENSAVER FOLDER", W / 2, page.size.height / 2 + 24, note, align: 1, fit: W - 80); return
+            word("RUN SCRIPTS/INSTALL.SH IN THE AGENT WATCH FOLDER", W / 2, page.size.height / 2 + 24, note, align: 1, fit: W - 80); return
         }
         let shown = show.shown, live = show.justLanded, last = live?.block ?? max(0, shown - 1), head = wall.blocks[last], resting = show.phase == .now
         count(shown)
@@ -150,7 +150,7 @@ public final class Renderer {
         // Who did the work, and what each mark means.
         let stacked = page.keys[0].minY > 0, per = shown > 0 ? wall.tally[shown - 1] : [0, 0, 0, 0]
         across(0, W, page.keys[0].maxY); if stacked { across(0, W, page.brand.maxY) }
-        word("GITHUB", 24, 26.5, S(cap: 12, outline: 0.9))
+        word("AGENT WATCH", 24, 26.5, S(cap: 12, outline: 0.9), fit: page.brand.width - 48)
         for (m, r) in page.keys.enumerated() {
             if r.minX > 0 { down(r.minX, r.minY, r.maxY) }
             let cap: CGFloat = r.width < 220 ? 7 : 9, y = r.midY + 5 - (9 - cap) / 2
@@ -171,7 +171,7 @@ public final class Renderer {
         let when = resting ? now : Date(timeIntervalSince1970: head.time)
         word(day.string(from: when).uppercased(), x, d.minY + (tall ? 92 : 57), S(cap: tall ? 34 : 25), fit: room)
         let silent = status.map { now.timeIntervalSince1970 - $0.lastCheck } ?? 0, sum = shown > 0 ? wall.totalLines[shown - 1] : 0
-        // Say so when GitHub Link has missed two checks in a row.
+        // Say so when Agent Watch Link has missed two checks in a row.
         word(silent > Schedule.quiet && status!.lastCheck > 0 ? "NO ANSWER FROM GITHUB FOR \(Renderer.ago(silent).uppercased())" : Renderer.plural(sum, "line", big(sum)).uppercased() + " CHANGED", x, tall ? d.maxY - 16 : d.minY + 74, note, fit: room)
 
         // The white block always names the latest push.

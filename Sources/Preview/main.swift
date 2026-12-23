@@ -99,7 +99,7 @@ default:
     let app = NSApplication.shared
     app.setActivationPolicy(.regular)
     let win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 860), styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
-    win.title = "GitHub Screensaver"
+    win.title = "Agent Watch"
     let view = SaverSurface(frame: win.contentLayoutRect)
     if demo { view.demo = feed }
     win.contentView = view

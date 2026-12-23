@@ -1,9 +1,9 @@
 import Foundation
 import SaverCore
 
-enum LinkError: Error, CustomStringConvertible {
+public enum LinkError: Error, CustomStringConvertible {
     case refused(String), noToken(String), unauthorized, rateLimited(TimeInterval), http(Int, String), graphql(String)
-    var description: String {
+    public var description: String {
         switch self {
         case .refused(let s): return "blocked a request that was not a read: \(s)"
         case .noToken(let s): return "not signed in: \(s)"
@@ -15,18 +15,19 @@ enum LinkError: Error, CustomStringConvertible {
     }
 }
 
-struct Repo { let id: Int; let name: String; let fullName: String; let pushedAt: String; let fork: Bool }
-struct RawCommit { let sha: String; let time: Double; let message: String; let author: Attribution.Author; let added: Int; let removed: Int }
+public struct Repo { public let id: Int, name: String, fullName: String, pushedAt: String, fork: Bool }
+public struct RawCommit { public let sha: String, time: Double, message: String, author: Attribution.Author, added: Int, removed: Int }
 
 /// A redirect may only lead to another allowed read. It can never carry the sign-in to a different site.
-private final class StayOnGitHub: NSObject, URLSessionTaskDelegate {
+final class StayOnGitHub: NSObject, URLSessionTaskDelegate {
     func urlSession(_ s: URLSession, task: URLSessionTask, willPerformHTTPRedirection r: HTTPURLResponse, newRequest n: URLRequest, completionHandler done: @escaping (URLRequest?) -> Void) {
         done(ReadOnly.allows(n) ? n : nil)
     }
 }
 
-/// Talks to GitHub with a read-only key from the Keychain if there is one, or the sign-in held by the `gh` tool. It stays in memory.
-final class GitHub {
+/// Talks to GitHub with the app's own sign-in if there is one, then a read-only key, then the sign-in held by the `gh` tool.
+public final class GitHub {
+    public init() {}
     private var token: String?
     private let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
@@ -35,9 +36,10 @@ final class GitHub {
         return URLSession(configuration: c, delegate: StayOnGitHub(), delegateQueue: nil)
     }()
 
-    func forgetToken() { token = nil }
+    public func forgetToken() { token = nil }
 
-    private func currentToken() throws -> String {
+    private func currentToken() async throws -> String {
+        if let t = try await SignIn.current() { return t }       // asked every time, because it runs out after eight hours
         if let t = token { return t }
         if let t = SavedKey.read() { token = t; return t }
         guard let gh = ["/opt/homebrew/bin/gh", "/usr/local/bin/gh", "/usr/bin/gh"]
@@ -60,8 +62,8 @@ final class GitHub {
     private func send(_ req: URLRequest, what: String) async throws -> (Data, HTTPURLResponse) {
         guard ReadOnly.allows(req) else { throw LinkError.refused(what) }
         var req = req
-        req.setValue("Bearer \(try currentToken())", forHTTPHeaderField: "Authorization")
-        req.setValue("GitHubLink", forHTTPHeaderField: "User-Agent")
+        req.setValue("Bearer \(try await currentToken())", forHTTPHeaderField: "Authorization")
+        req.setValue("AgentWatchLink", forHTTPHeaderField: "User-Agent")
         let (d, r) = try await session.data(for: req)
         let http = r as! HTTPURLResponse
         switch http.statusCode {
@@ -78,13 +80,19 @@ final class GitHub {
         }
     }
 
-    func login() async throws -> String {
+    public func login() async throws -> String {
         let (d, _) = try await send(URLRequest(url: URL(string: "https://api.github.com/user")!), what: "user")
         return ((try JSONSerialization.jsonObject(with: d)) as? [String: Any])?["login"] as? String ?? ""
     }
 
+    /// Whether the person has chosen any projects for the app to read.
+    public func hasChosen() async throws -> Bool {
+        let (d, _) = try await send(URLRequest(url: URL(string: "https://api.github.com/user/installations")!), what: "chosen projects")
+        return (((try JSONSerialization.jsonObject(with: d)) as? [String: Any])?["total_count"] as? Int ?? 0) > 0
+    }
+
     /// The standing question: has anything changed? Nil means GitHub said "no" (304), which is free.
-    func repos(etag: String?) async throws -> (repos: [Repo], etag: String?)? {
+    public func repos(etag: String?) async throws -> (repos: [Repo], etag: String?)? {
         var out: [Repo] = [], next: URL? = URL(string: "https://api.github.com/user/repos?affiliation=owner&sort=pushed&per_page=100")
         var firstTag: String?, first = true
         while let url = next {
@@ -116,7 +124,7 @@ final class GitHub {
 
     /// Commits on the main branch that are not in `known`.
     /// Returns `replaceAll` when the branch was rewritten and the known list no longer fits.
-    func newCommits(in repo: Repo, known: Set<String>) async throws -> (commits: [RawCommit], replaceAll: Bool) {
+    public func newCommits(in repo: Repo, known: Set<String>) async throws -> (commits: [RawCommit], replaceAll: Bool) {
         let q = """
         query($o:String!,$n:String!,$c:String,$k:Int!){repository(owner:$o,name:$n){defaultBranchRef{target{... on Commit{
         history(first:$k,after:$c){totalCount pageInfo{hasNextPage endCursor} nodes{oid committedDate message additions deletions

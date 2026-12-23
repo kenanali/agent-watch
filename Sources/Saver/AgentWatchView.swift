@@ -4,8 +4,8 @@ import SaverCore
 #endif
 
 /// What macOS loads. All the drawing lives in SaverSurface.
-@objc(GitHubScreensaverView)
-public final class GitHubScreensaverView: ScreenSaverView {
+@objc(AgentWatchView)
+public final class AgentWatchView: ScreenSaverView {
     private var surface: SaverSurface!
 
     public override init?(frame: NSRect, isPreview: Bool) {

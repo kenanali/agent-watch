@@ -1,10 +1,10 @@
-# GitHub Screensaver
+# Agent Watch
 
 A Mac screensaver that draws every commit your coding agents push to GitHub. Each project is a box, each commit is a block, and new work lands in front of you.
 
-[![The screensaver running](docs/media/film.gif)](https://kenanali.github.io/github-screensaver/)
+[![The screensaver running](docs/media/film.gif)](https://kenanali.github.io/agent-watch/)
 
-**[See the full film and try a block yourself](https://kenanali.github.io/github-screensaver/)**
+**[See the full film and try a block yourself](https://kenanali.github.io/agent-watch/)**
 
 The projects in every picture here are made up.
 
@@ -32,8 +32,8 @@ It fits any screen, sideways or upright:
 You need macOS 14 or later and Apple's free command-line tools (`xcode-select --install`). This opens a window with made-up projects. It needs no sign-in and installs nothing.
 
 ```bash
-git clone https://github.com/kenanali/github-screensaver.git
-cd github-screensaver
+git clone https://github.com/kenanali/agent-watch.git
+cd agent-watch
 swift run -c release Preview demo
 ```
 
@@ -45,7 +45,7 @@ swift run -c release Preview demo
 
 ```bash
 scripts/build.sh
-build/GitHubLink key
+build/AgentWatchLink key
 ```
 
 *The GitHub command-line tool (quicker).* If `gh auth status` says you are signed in, there is nothing to do.
@@ -56,11 +56,13 @@ build/GitHubLink key
 scripts/install.sh
 ```
 
-Then open System Settings, go to Screen Saver, and choose **GitHub Screensaver**.
+Then open System Settings, go to Screen Saver, and choose **Agent Watch**.
 
 ## What it does with your GitHub account
 
-**It can only read.** Every request goes through [`ReadOnly.swift`](Sources/SaverCore/ReadOnly.swift), eighteen lines long, before it leaves your Mac. Anything that isn't a read, or isn't going to `api.github.com`, is refused.
+**It can only read.** Every request goes through [`ReadOnly.swift`](Sources/SaverCore/ReadOnly.swift), twenty-five lines long, before it leaves your Mac. Anything that isn't a read, or isn't going to `api.github.com`, is refused.
+
+The code also holds a short-code sign-in for a download that isn't out yet. It uses two pages on `github.com`, it can only pass a sign-in back and forth, and it is switched off in this version.
 
 These are all the requests it makes:
 
@@ -70,7 +72,7 @@ These are all the requests it makes:
 | `POST /graphql`, query only | Commits on the main branch: id, date, message, author, lines added and removed | The full history once, then only what's new when a repository changes |
 | `GET /user` | Your username, to tell your commits from other people's | Once |
 
-**What it keeps, on your Mac only:** your username, your repository names, when each last changed, and each commit's id, time, model, line counts and whether it is yours. The folder is `~/Library/Application Support/GitHub Screensaver`, and only your user account can open it.
+**What it keeps, on your Mac only:** your username, your repository names, when each last changed, and each commit's id, time, model, line counts and whether it is yours. The folder is `~/Library/Application Support/Agent Watch`, and only your user account can open it.
 
 **What it throws away:** commit messages and author details pass through memory, to find the line that names the model and to tell whose commit it is. They are never saved or shown.
 
@@ -82,15 +84,15 @@ These are all the requests it makes:
 
 ```bash
 grep -rn "://" Sources     # every web address in the code
-swift test                 # two tests fail if it gains another address or a way to write (needs Xcode)
-open ~/Library/Application\ Support/GitHub\ Screensaver     # everything it has saved
+swift test                 # tests fail if it gains another address or a way to write (needs Xcode)
+open ~/Library/Application\ Support/Agent\ Watch     # everything it has saved
 ```
 
 What it installs, all inside your own user folder:
 
 - the screensaver, in `~/Library/Screen Savers`
-- the background program, GitHub Link, and its saved data, in the folder above
-- a login item that starts GitHub Link: `~/Library/LaunchAgents/com.kenanali.github-link.plist`
+- the background program, Agent Watch Link, and its saved data, in the folder above
+- a login item that starts Agent Watch Link: `~/Library/LaunchAgents/ai.littlelegion.agent-watch.link.plist`
 
 ## Hide or rename a project
 
@@ -109,7 +111,7 @@ Project names show on your screen. Edit `config.json` in the saved folder, and t
 scripts/uninstall.sh
 ```
 
-This stops GitHub Link and deletes the screensaver, everything it saved, and the key in your Keychain. If you made a key, delete it on GitHub too.
+This stops Agent Watch Link and deletes the screensaver, everything it saved, and the key in your Keychain. If you made a key, delete it on GitHub too.
 
 ## What it can't do yet
 
@@ -123,6 +125,6 @@ More on the layout, the replay and the choices behind them: [HOW-IT-WORKS.md](HO
 
 Made by [Little Legion](https://littlelegion.ai). The page is set in [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](docs/font/OFL.txt).
 
-Not made by or affiliated with GitHub. GitHub is a trademark of GitHub, Inc.
+Agent Watch is not made by or affiliated with GitHub. GitHub is a trademark of GitHub, Inc.
 
 Free to use, change and share under the [MIT licence](LICENSE). The Little Legion name and logo are not part of that licence.

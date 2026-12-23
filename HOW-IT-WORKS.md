@@ -40,7 +40,7 @@ The boxes always take the room that is left, and are packed again for each shape
 
 ## The GitHub connection
 
-It reads the full history once. After that a small background program, GitHub Link, stays connected:
+It reads the full history once. After that a small background program, Agent Watch Link, stays connected:
 
 1. Every six hours it asks GitHub one question: has any repository changed since last time?
 2. When nothing has changed, GitHub returns an empty "304 Not Modified" answer, which does not count against the hourly limit.

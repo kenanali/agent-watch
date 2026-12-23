@@ -1,6 +1,6 @@
 import Foundation
 
-/// What GitHub Link remembers between checks. The feed the screen reads is built from this.
+/// What Agent Watch Link remembers between checks. The feed the screen reads is built from this.
 public struct LinkState: Codable, Equatable {
     public struct Commit: Codable, Equatable {
         public var sha: String, time: Double, agent: String, added: Int, removed: Int

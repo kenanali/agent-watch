@@ -15,4 +15,11 @@ public enum ReadOnly {
         default: return false
         }
     }
+
+    /// Signing in uses two other addresses, both on github.com. They hand out a sign-in and take nothing but these named fields.
+    public static func allowsSignIn(_ r: URLRequest) -> Bool {
+        guard let u = r.url, ["https://github.com/login/device/code", "https://github.com/login/oauth/access_token"].contains(u.absoluteString), r.httpMethod == "POST",
+              r.value(forHTTPHeaderField: "Authorization") == nil, let b = r.httpBody, let j = try? JSONSerialization.jsonObject(with: b) as? [String: String] else { return false }
+        return Set(j.keys).isSubset(of: ["client_id", "device_code", "grant_type", "refresh_token"])
+    }
 }
