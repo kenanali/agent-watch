@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Screensaver: watch your agents ship</title>
+<meta name="description" content="A Mac screensaver that draws every commit your coding agents push to GitHub. It can only read, and everything stays on your Mac.">
+<meta property="og:title" content="GitHub Screensaver">
+<meta property="og:description" content="A Mac screensaver that draws every commit your coding agents push to GitHub.">
+<meta property="og:image" content="https://kenanali.github.io/github-screensaver/media/share.png">
+<meta property="og:url" content="https://kenanali.github.io/github-screensaver/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="name" href="#top">GitHub Screensaver</a>
+  <nav aria-label="Page">
+    <a href="#see">What you see</a>
+    <a href="#read-only">Read-only</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/kenanali/github-screensaver">Source</a>
+  </nav>
+  <a class="maker" href="https://littlelegion.ai" aria-label="Made by Little Legion, littlelegion.ai">
+    <svg viewBox="0 0 46 32" width="29" height="20" aria-hidden="true"><path fill="#fff" d="M0 0h11v21h10v11H0zM25 0h11v21H25z"/><path fill="#CF4D17" d="M25 21h21v11H25z"/></svg>
+    <span>littlelegion.ai</span>
+  </a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1><span>Watch your</span> <span class="line">agents ship</span></h1>
+  <div class="lead">
+    <p>A Mac screensaver that draws every commit your coding agents push to GitHub. Each project is a box, each commit is a block, and new pushes land while you watch.</p>
+    <p class="acts"><a class="button" href="#install">Install it</a> <a class="button ghost" href="#read-only">See what it can touch</a></p>
+  </div>
+  <figure class="film">
+    <div class="double">
+      <video id="film" src="media/film.mp4" poster="media/film.webp" controls muted loop playsinline preload="metadata" aria-label="The screensaver running: three pushes land, the history rewinds to nothing, and every commit lands again."></video>
+    </div>
+    <figcaption><span>A live push, the rewind, then the replay at three times its real speed. The projects in every picture on this page are made up.</span><button id="play" type="button" class="small">Pause</button></figcaption>
+  </figure>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tape"></div></div>
+
+<section id="see" class="see">
+  <h2>One block is one commit</h2>
+  <div class="pair">
+    <div>
+      <p>The mark on a block shows which Claude model signed the commit. The more lines the commit changed, the further its block stands out. Push one and see.</p>
+      <div class="marks" id="marks">
+        <button type="button" data-m="0"><i></i><b>Opus</b><span>Solid white</span></button>
+        <button type="button" data-m="1"><i></i><b>Fable</b><span>Cut in half</span></button>
+        <button type="button" data-m="2"><i></i><b>Sonnet</b><span>A dot in the middle</span></button>
+        <button type="button" data-m="3"><i></i><b>Automatic</b><span>Empty: scheduled jobs, and commits with no model named</span></button>
+      </div>
+    </div>
+    <div class="wall double">
+      <div class="top" id="top-line"><strong>Your-project</strong><span id="count">0</span></div>
+      <canvas id="wall" role="img" aria-label="A project box filling up with commit blocks"></canvas>
+      <p id="said" role="status">Press a mark to push a commit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="loop">
+  <h2>It plays your whole history</h2>
+  <div class="three">
+    <figure><img src="media/live.webp" width="1920" height="1080" loading="lazy" alt="The full page, with a new block jumping out of its box and the white panel reading Just pushed."><figcaption><h3>Today</h3>The finished page, for a minute. A new push jumps out of its box and takes over the white panel, usually within a minute or so of reaching GitHub.</figcaption></figure>
+    <figure><img src="media/rewind.webp" width="1920" height="1080" loading="lazy" alt="The page part way through the rewind, with most boxes nearly empty."><figcaption><h3>Rewind</h3>Four seconds back to the first commit, with the date and the counts running down.</figcaption></figure>
+    <figure><img src="media/replay.webp" width="1920" height="1080" loading="lazy" alt="The page part way through the replay, with boxes half full."><figcaption><h3>Replay</h3>Every commit lands again in order, over sixty seconds. If a real push arrives, the replay hurries to today to meet it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="fits">
+  <h2>It fits any screen</h2>
+  <p>The page is laid out from the shape of your screen and drawn at its full resolution. Turn a display on its side and the header stacks, the boxes repack, and nothing is stretched.</p>
+  <div class="screens">
+    <figure class="ultra"><img src="media/ultrawide.webp" width="2560" height="1080" loading="lazy" alt="The screensaver on an ultra-wide display, with the header in three columns."><figcaption>Ultra-wide</figcaption></figure>
+    <figure class="lap"><img src="media/today.webp" width="1920" height="1080" loading="lazy" alt="The screensaver on an ordinary display, with the header in two columns."><figcaption>Laptop or desktop</figcaption></figure>
+    <figure class="up"><img src="media/upright.webp" width="1080" height="1920" loading="lazy" alt="The screensaver on an upright display, with the header stacked in rows."><figcaption>Upright</figcaption></figure>
+  </div>
+</section>
+
+<section id="read-only" class="paper">
+  <h2>It can only read</h2>
+  <p class="big">Every request passes one check before it leaves your Mac. If the request isn’t a read, or isn’t going to GitHub, the program refuses to send it.</p>
+  <div class="pair">
+    <pre tabindex="0" aria-label="The check, from ReadOnly.swift"><code>switch r.httpMethod ?? "GET" {
+case "GET": return true
+case "POST":
+    // Only a plain query may pass.
+    // A mutation is what changes things.
+    …
+default: return false
+}</code></pre>
+    <div>
+      <p>That is the heart of <a href="https://github.com/kenanali/github-screensaver/blob/main/Sources/SaverCore/ReadOnly.swift">ReadOnly.swift</a>, which is eighteen lines long. GitHub’s query service takes its questions by POST, so the check opens each one and turns away anything that could change your account. It also blocks redirects to any other site.</p>
+      <p>The screensaver itself never goes online. It draws from a file on your Mac that a small background program, GitHub Link, keeps up to date.</p>
+    </div>
+  </div>
+
+  <h3>Everything it asks GitHub</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Everything it asks GitHub">
+  <table>
+    <thead><tr><th scope="col">Request</th><th scope="col">What for</th><th scope="col">When</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /user/repos</code></td><td>The list of repositories you own, to see whether any has changed</td><td>Once a minute. When nothing has changed, GitHub sends back an empty answer</td></tr>
+      <tr><td><code>POST /graphql</code>, query only</td><td>Commits on the main branch: id, date, message, author, lines added and removed</td><td>The full history once, then only what’s new when a repository changes</td></tr>
+      <tr><td><code>GET /user</code></td><td>Your GitHub username, to tell your commits from other people’s</td><td>Once</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="three words">
+    <div><h3>What it keeps</h3><p>Your username, your repository names, when each last changed, and five facts about each commit: its id, its time, the model that signed it, its line counts, and whether it is yours. They sit in one folder on your Mac that only your user account can open.</p></div>
+    <div><h3>What it throws away</h3><p>Commit messages and author details pass through memory, to find the line that names the model and to tell whose commit it is. They are never saved and never shown.</p></div>
+    <div><h3>What it never does</h3><p>It never downloads your code. It never writes to GitHub. It has no server, no analytics and no other code libraries, and it never asks for your Mac password.</p></div>
+  </div>
+
+  <h3>Two ways to sign in</h3>
+  <div class="pair text">
+    <div><h4>A read-only key</h4><p>You make a key on GitHub that can only read. GitHub itself then blocks any change, whatever this program does. The key is kept in your Mac’s Keychain. This is the safer choice.</p></div>
+    <div><h4>The GitHub command-line tool</h4><p>If you already use <code>gh</code>, the screensaver can borrow its sign-in, with nothing to set up. That sign-in can usually change things on GitHub, so here you rely on the check above and not on GitHub.</p></div>
+  </div>
+
+  <h3>Check it yourself</h3>
+  <p>You build the program on your own Mac from code you can read, about 1,500 lines of it. Run these inside the folder.</p>
+  <div class="checks">
+    <div><p>List every web address in the code. All of them are <code>api.github.com</code>.</p><pre tabindex="0"><code>grep -rn "://" Sources</code></pre></div>
+    <div><p>Read everything it has saved about you.</p><pre tabindex="0"><code>open ~/Library/Application\ Support/GitHub\ Screensaver</code></pre></div>
+    <div><p>Run the tests. Two of them fail if the program ever gains another address or a way to write. This one needs Apple’s free Xcode app.</p><pre tabindex="0"><code>swift test</code></pre></div>
+  </div>
+</section>
+
+<section id="install" class="install">
+  <h2>Install it</h2>
+  <p>You need macOS 14 or later and Apple’s free command-line tools. If you don’t have the tools, <code>xcode-select --install</code> gets them.</p>
+  <ol>
+    <li><div><h3>Get it and look first</h3><p>This opens a window with made-up projects. It needs no sign-in and installs nothing.</p></div>
+      <div class="code"><pre tabindex="0"><code>git clone https://github.com/kenanali/github-screensaver.git
+cd github-screensaver
+swift run -c release Preview demo</code></pre><button type="button" class="small copy">Copy</button></div></li>
+    <li><div><h3>Sign in</h3><p><a href="https://github.com/settings/personal-access-tokens/new">Make a fine-grained key on GitHub</a>. Under Repository access choose All repositories. Under Permissions add Contents and leave it on Read-only. Then run this and paste the key.</p><p>If you use <code>gh</code> and are signed in, skip this step.</p></div>
+      <div class="code"><pre tabindex="0"><code>scripts/build.sh
+build/GitHubLink key</code></pre><button type="button" class="small copy">Copy</button></div></li>
+    <li><div><h3>Turn it on</h3><p>Then open System Settings, go to Screen Saver, and choose GitHub Screensaver. The background program starts when you log in.</p></div>
+      <div class="code"><pre tabindex="0"><code>scripts/install.sh</code></pre><button type="button" class="small copy">Copy</button></div></li>
+  </ol>
+  <div class="three words">
+    <div><h3>Take it off</h3><p>Run <code>scripts/uninstall.sh</code>. It stops the background program and deletes the screensaver, everything it saved and the key in your Keychain. Then delete the key on GitHub.</p></div>
+    <div><h3>Hide a project</h3><p>Project names show on your screen, so think about who walks past. You can rename or hide any project in <code>config.json</code>, in the saved folder.</p></div>
+    <div><h3>What it can’t do yet</h3><p>It shows repositories your account owns, not an organisation’s. It names Claude models only, so other agents show as Automatic. The read-only key is new and hasn’t been tried with a real account yet.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="end" aria-hidden="true"><span>GitHub</span> <span class="line">Screensaver</span></p>
+  <div class="foot">
+    <p>Not made by or affiliated with GitHub. GitHub is a trademark of GitHub, Inc. This page has no trackers and loads nothing from other sites. Set in <a href="font/OFL.txt">Archivo</a>.</p>
+    <a class="maker" href="https://littlelegion.ai">
+      <svg viewBox="0 0 46 32" width="29" height="20" aria-hidden="true"><path fill="#fff" d="M0 0h11v21h10v11H0zM25 0h11v21H25z"/><path fill="#CF4D17" d="M25 21h21v11H25z"/></svg>
+      <span>Made by Little Legion, littlelegion.ai</span>
+    </a>
+  </div>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
