@@ -49,7 +49,7 @@ document.querySelectorAll("#marks button").forEach(b => {
   const m = +b.dataset.m, c = document.createElement("canvas"); b.querySelector("i").append(c); const [g] = fit(c); block(g, 6, 15, 23, 9, m, 1.5);
   b.onclick = () => {
     const l = Math.round(10 ** (.6 + Math.random() * 2.7)); if (blocks.length >= 400) blocks = blocks.slice(-64);
-    blocks.push({ m, l, t: performance.now() }); said.textContent = `Just pushed: ${names[m]}, ${l.toLocaleString("en-US")} ${l === 1 ? "line" : "lines"}`;
+    blocks.push({ m, l, t: performance.now() }); said.textContent = `Just in: ${names[m]}, ${l.toLocaleString("en-US")} ${l === 1 ? "line" : "lines"}`;
     topLine.classList.add("hot"); clearTimeout(cool); cool = setTimeout(() => topLine.classList.remove("hot"), 1400); redraw();
   };
 });

@@ -1,6 +1,6 @@
 # GitHub Screensaver
 
-A Mac screensaver that draws every commit your coding agents push to GitHub. Each project is a box, each commit is a block, and new pushes land while you watch.
+A Mac screensaver that draws every commit your coding agents push to GitHub. Each project is a box, each commit is a block, and new work lands in front of you.
 
 [![The screensaver running](docs/media/film.gif)](https://kenanali.github.io/github-screensaver/)
 
@@ -19,7 +19,7 @@ The projects in every picture here are made up.
 | White panel | The latest push |
 | Bars along the bottom | Commits per week for the last 44 weeks |
 
-It shows today's page for a minute, rewinds to your first commit, then lands every commit again over sixty seconds. A push that arrives in the meantime jumps out of its box.
+It shows today's page for a minute, rewinds to your first commit, then lands every commit again over sixty seconds. It looks for new commits every six hours, and they jump out of their boxes when they arrive. To check more or less often, change `every` in [`Schedule.swift`](Sources/SaverCore/Schedule.swift) and install again.
 
 It fits any screen, sideways or upright:
 
@@ -66,7 +66,7 @@ These are all the requests it makes:
 
 | Request | What for | When |
 |---|---|---|
-| `GET /user/repos` | The list of repositories you own, to see whether any has changed | Once a minute. When nothing has changed, GitHub sends back an empty answer |
+| `GET /user/repos` | The list of repositories you own, to see whether any has changed | Every six hours. When nothing has changed, GitHub sends back an empty answer |
 | `POST /graphql`, query only | Commits on the main branch: id, date, message, author, lines added and removed | The full history once, then only what's new when a repository changes |
 | `GET /user` | Your username, to tell your commits from other people's | Once |
 

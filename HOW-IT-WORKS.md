@@ -22,7 +22,7 @@ A black-and-white poster of the work agents have pushed to your GitHub: hairline
 2. **Rewind** (4 seconds). The history runs backwards to nothing.
 3. **Replay** (60 seconds). Every commit lands again, slowly at first, with the date and counts running.
 
-A commit pushed while the screensaver is up jumps out of its box, its box title turns white, and the white panel says "Just pushed". If the replay is running, it speeds through to today first, so the block has a place to land. Boxes keep their places through live pushes unless a project is new or its box is full.
+A new commit that arrives while the screensaver is up jumps out of its box, its box title turns white, and the white panel says "Just in". If the replay is running, it speeds through to today first, so the block has a place to land. Boxes keep their places through live pushes unless a project is new or its box is full.
 
 With two displays, the second starts on the replay, so the two do not show the same picture.
 
@@ -42,14 +42,15 @@ The boxes always take the room that is left, and are packed again for each shape
 
 It reads the full history once. After that a small background program, GitHub Link, stays connected:
 
-1. Once a minute it asks GitHub one question: has any repository changed since last time?
+1. Every six hours it asks GitHub one question: has any repository changed since last time?
 2. When nothing has changed, GitHub returns an empty "304 Not Modified" answer, which does not count against the hourly limit.
 3. When a repository has changed, it fetches only the new commits in that repository.
 4. It saves the result to a file on this Mac, and the screensaver picks up the change within two seconds.
+5. If a check fails, such as when the Mac is offline, it tries again every 15 minutes. A check that falls due while the Mac sleeps runs soon after it wakes.
 
 It signs in with a read-only key kept in the Mac's Keychain, or through the GitHub command-line tool. New repositories join by themselves.
 
-**Why not have GitHub push to the Mac (webhooks)?** GitHub can only push to a public web address. That means a hosted server receiving activity from private repositories. Asking once a minute keeps everything on this Mac and costs at most a minute of delay.
+**Why not have GitHub push to the Mac (webhooks)?** GitHub can only push to a public web address. That means a hosted server receiving activity from private repositories. Asking every six hours keeps everything on this Mac. The cost is that new work can take up to six hours to show.
 
 ## What counts as agent work
 

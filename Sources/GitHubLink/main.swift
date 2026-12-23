@@ -8,7 +8,6 @@ import SaverCore
 //   GitHubLink key     save a read-only GitHub key in the Keychain; `key remove` deletes it
 
 setvbuf(stdout, nil, _IOLBF, 0)
-let interval: TimeInterval = 60
 
 func log(_ s: String) {
     let f = ISO8601DateFormatter(); f.timeZone = .current
@@ -79,9 +78,9 @@ case "status":
     guard let s = Store.read(LinkStatus.self, from: Store.statusURL) else { print("GitHub Link has not run yet."); exit(1) }
     let age = Int(Date().timeIntervalSince1970 - s.lastCheck)
     let f = Store.read(Feed.self, from: Store.feedURL) ?? .empty
-    print("\(s.ok ? "Connected" : "Not connected"). GitHub last answered \(age) s ago. \(s.note)")
+    print("\(s.ok ? "Connected" : "Not connected"). GitHub last answered \(age < 5400 ? "\(age / 60) min" : "\(age / 3600) h") ago. It checks every \(Int(Schedule.every / 3600)) hours. \(s.note)")
     print("\(f.commits.count) commits in \(f.projects.count) projects.")
-    exit(s.ok && age < 300 ? 0 : 1)
+    exit(s.ok && Double(age) < Schedule.quiet ? 0 : 1)
 
 case "once", "run":
     guard single() else { print("GitHub Link is already running."); exit(command == "once" ? 1 : 0) }
@@ -89,25 +88,30 @@ case "once", "run":
     var state = Store.read(LinkState.self, from: Store.stateURL) ?? LinkState()
     var lastError = ""
     log("GitHub Link started")
+    var next = command == "once" ? 0 : Schedule.first(after: Store.read(LinkStatus.self, from: Store.statusURL), now: Date().timeIntervalSince1970)
     while true {
-        var wait = interval
+        // Looks at the clock once a minute, without going online, so a check that fell due while the Mac slept runs soon after it wakes.
+        while Date().timeIntervalSince1970 < next { try? await Task.sleep(nanoseconds: 60_000_000_000) }
+        var wait = Schedule.every
         do {
             let o = try await check(gh, &state)
             try publish(state)
+            if !o.failed.isEmpty { wait = Schedule.retry }
             save(ok: o.failed.isEmpty, o.failed.isEmpty ? "" : "Could not read \(o.failed.joined(separator: ", ")).")
             if !lastError.isEmpty { log("connected again"); lastError = "" }
         } catch {
+            wait = Schedule.retry
             if case LinkError.unauthorized = error { gh.forgetToken() }
             if case LinkError.noToken = error { gh.forgetToken() }
-            if case LinkError.rateLimited(let s) = error { wait = max(interval, s) }
+            if case LinkError.rateLimited(let s) = error { wait = max(Schedule.retry, s) }
             let text = (error as? LinkError)?.description ?? error.localizedDescription
-            if text != lastError { log(text); lastError = text }   // one line per outage, not one a minute
+            if text != lastError { log(text); lastError = text }   // one line per outage, not one a try
             try? publish(state)
             save(ok: false, text)
             if command == "once" { exit(1) }
         }
         if command == "once" { break }
-        try? await Task.sleep(nanoseconds: UInt64(wait * 1e9))
+        next = Date().timeIntervalSince1970 + wait
     }
 
 case "key":

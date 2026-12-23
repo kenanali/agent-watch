@@ -171,8 +171,8 @@ public final class Renderer {
         let when = resting ? now : Date(timeIntervalSince1970: head.time)
         word(day.string(from: when).uppercased(), x, d.minY + (tall ? 92 : 57), S(cap: tall ? 34 : 25), fit: room)
         let silent = status.map { now.timeIntervalSince1970 - $0.lastCheck } ?? 0, sum = shown > 0 ? wall.totalLines[shown - 1] : 0
-        // GitHub Link answers once a minute. Say so only when it has gone quiet.
-        word(silent > 300 && status!.lastCheck > 0 ? "NO ANSWER FROM GITHUB FOR \(Renderer.ago(silent).uppercased())" : Renderer.plural(sum, "line", big(sum)).uppercased() + " CHANGED", x, tall ? d.maxY - 16 : d.minY + 74, note, fit: room)
+        // Say so when GitHub Link has missed two checks in a row.
+        word(silent > Schedule.quiet && status!.lastCheck > 0 ? "NO ANSWER FROM GITHUB FOR \(Renderer.ago(silent).uppercased())" : Renderer.plural(sum, "line", big(sum)).uppercased() + " CHANGED", x, tall ? d.maxY - 16 : d.minY + 74, note, fit: room)
 
         // The white block always names the latest push.
         let edge = l.maxX >= W ? CGRect(x: l.minX, y: l.minY, width: l.width + 20, height: l.height) : l
@@ -180,7 +180,7 @@ public final class Renderer {
         if shown > 0 {
             let big2 = l.height > 100, mid = l.minY + (big2 ? 92 : l.height / 2 - 1)
             word(wall.names[head.project].uppercased(), l.minX + 20, mid, S(cap: big2 ? 30 : 17), fit: l.width - 44, Renderer.black)
-            word("\(live.map { $0.age < 60 } ?? false ? "JUST PUSHED" : "LATEST PUSH"): \(Renderer.agents[head.family.rawValue]), \(Renderer.plural(head.lines, "line", big(head.lines)).uppercased())",
+            word("\(live.map { $0.age < 60 } ?? false ? "JUST IN" : "LATEST PUSH"): \(Renderer.agents[head.family.rawValue]), \(Renderer.plural(head.lines, "line", big(head.lines)).uppercased())",
                  l.minX + 20, big2 ? l.maxY - 16 : mid + 20, S(cap: 7.5, weight: .semibold, stretch: 1), fit: l.width - 44, Renderer.black)
         }
 

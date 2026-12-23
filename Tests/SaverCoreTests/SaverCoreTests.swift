@@ -66,6 +66,15 @@ final class SaverCoreTests: XCTestCase {
         XCTAssertEqual(sends, 1)
     }
 
+    func testChecksEverySixHoursAndNotOnEveryRestart() {
+        XCTAssertEqual(Schedule.every, 21_600)
+        XCTAssertEqual(Schedule.first(after: nil, now: 100_000), 100_000)
+        XCTAssertEqual(Schedule.first(after: LinkStatus(lastCheck: 90_000, ok: true, note: ""), now: 100_000), 111_600)
+        XCTAssertEqual(Schedule.first(after: LinkStatus(lastCheck: 90_000, ok: false, note: ""), now: 100_000), 100_000)
+        XCTAssertEqual(Schedule.first(after: LinkStatus(lastCheck: 10_000, ok: true, note: ""), now: 100_000), 100_000)
+        XCTAssertEqual(Schedule.first(after: LinkStatus(lastCheck: 900_000, ok: true, note: ""), now: 100_000), 100_000)
+    }
+
     // MARK: Building the feed
 
     func testFeedCountsSharedCommitsOnceAndDropsOthers() {

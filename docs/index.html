@@ -36,14 +36,14 @@
 <section class="hero" id="top">
   <h1><span>Watch your</span> <span class="line">agents ship</span></h1>
   <div class="lead">
-    <p>A Mac screensaver that draws every commit your coding agents push to GitHub. Each project is a box, each commit is a block, and new pushes land while you watch.</p>
+    <p>A Mac screensaver that draws every commit your coding agents push to GitHub. Each project is a box, each commit is a block, and new work lands in front of you.</p>
     <p class="acts"><a class="button" href="#install">Install it</a> <a class="button ghost" href="#read-only">See what it can touch</a></p>
   </div>
   <figure class="film">
     <div class="double">
-      <video id="film" src="media/film.mp4" poster="media/film.webp" controls muted loop playsinline preload="metadata" aria-label="The screensaver running: three pushes land, the history rewinds to nothing, and every commit lands again."></video>
+      <video id="film" src="media/film.mp4" poster="media/film.webp" controls muted loop playsinline preload="metadata" aria-label="The screensaver running: three new commits land, the history rewinds to nothing, and every commit lands again."></video>
     </div>
-    <figcaption><span>A live push, the rewind, then the replay at three times its real speed. The projects in every picture on this page are made up.</span><button id="play" type="button" class="small">Pause</button></figcaption>
+    <figcaption><span>New commits landing, the rewind, then the replay at three times its real speed. The projects in every picture on this page are made up.</span><button id="play" type="button" class="small">Pause</button></figcaption>
   </figure>
 </section>
 
@@ -72,9 +72,9 @@
 <section class="loop">
   <h2>It plays your whole history</h2>
   <div class="three">
-    <figure><img src="media/live.webp" width="1920" height="1080" loading="lazy" alt="The full page, with a new block jumping out of its box and the white panel reading Just pushed."><figcaption><h3>Today</h3>The finished page, for a minute. A new push jumps out of its box and takes over the white panel, usually within a minute or so of reaching GitHub.</figcaption></figure>
+    <figure><img src="media/live.webp" width="1920" height="1080" loading="lazy" alt="The full page, with a new block jumping out of its box and the white panel reading Just in."><figcaption><h3>Today</h3>The finished page, for a minute. It looks for new commits every six hours. When it finds some, they jump out of their boxes one by one.</figcaption></figure>
     <figure><img src="media/rewind.webp" width="1920" height="1080" loading="lazy" alt="The page part way through the rewind, with most boxes nearly empty."><figcaption><h3>Rewind</h3>Four seconds back to the first commit, with the date and the counts running down.</figcaption></figure>
-    <figure><img src="media/replay.webp" width="1920" height="1080" loading="lazy" alt="The page part way through the replay, with boxes half full."><figcaption><h3>Replay</h3>Every commit lands again in order, over sixty seconds. If a real push arrives, the replay hurries to today to meet it.</figcaption></figure>
+    <figure><img src="media/replay.webp" width="1920" height="1080" loading="lazy" alt="The page part way through the replay, with boxes half full."><figcaption><h3>Replay</h3>Every commit lands again in order, over sixty seconds. If new commits arrive, the replay hurries to today to meet it.</figcaption></figure>
   </div>
 </section>
 
@@ -111,7 +111,7 @@ default: return false
   <table>
     <thead><tr><th scope="col">Request</th><th scope="col">What for</th><th scope="col">When</th></tr></thead>
     <tbody>
-      <tr><td><code>GET /user/repos</code></td><td>The list of repositories you own, to see whether any has changed</td><td>Once a minute. When nothing has changed, GitHub sends back an empty answer</td></tr>
+      <tr><td><code>GET /user/repos</code></td><td>The list of repositories you own, to see whether any has changed</td><td>Every six hours. When nothing has changed, GitHub sends back an empty answer</td></tr>
       <tr><td><code>POST /graphql</code>, query only</td><td>Commits on the main branch: id, date, message, author, lines added and removed</td><td>The full history once, then only what’s new when a repository changes</td></tr>
       <tr><td><code>GET /user</code></td><td>Your GitHub username, to tell your commits from other people’s</td><td>Once</td></tr>
     </tbody>
